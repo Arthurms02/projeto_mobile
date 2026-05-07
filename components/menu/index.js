@@ -1,24 +1,27 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Feather, FontAwesome5 } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 
 // Recebemos a função 'mudarTela' e a 'telaAtiva' das páginas
-export function Menu({ mudarTela, telaAtiva }) {
+export function Menu( {telaAtiva} ) {
+    const navigation = useNavigation();
+
     return (
         <View style={styles.bottomNav}>
-                
+
                 {/* Botão AGENDA */}
-                <TouchableOpacity 
+                <TouchableOpacity
                   style={[styles.navItem, telaAtiva === 'Agenda' && styles.navItemActive]}
-                  onPress={() => mudarTela('Agenda')} 
+                  onPress={() => navigation.navigate('Agenda')}
                 >
                   <Feather name="calendar" size={24} color={telaAtiva === 'Agenda' ? "#005C97" : "#666"} />
                   <Text style={[styles.navText, telaAtiva === 'Agenda' && styles.navTextActive]}>Agenda</Text>
                 </TouchableOpacity>
 
                 {/* Botão CLIENTES */}
-                <TouchableOpacity 
+                <TouchableOpacity
                   style={[styles.navItem, telaAtiva === 'Clientes' && styles.navItemActive]}
-                  onPress={() => mudarTela('Clientes')}
+                  onPress={() => navigation.navigate('Clientes')}
                 >
                   <Feather name="users" size={24} color={telaAtiva === 'Clientes' ? "#005C97" : "#666"} />
                   <Text style={[styles.navText, telaAtiva === 'Clientes' && styles.navTextActive]}>Clientes</Text>

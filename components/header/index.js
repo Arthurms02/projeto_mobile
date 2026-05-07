@@ -12,7 +12,7 @@ export function Header() {
                    source={{ uri: 'https://randomuser.me/api/portraits/men/32.jpg' }}
                    style={styles.avatar}
                  />
-               </View>
+          </View>
         );
 }
 
