@@ -53,7 +53,7 @@ const clientesMock = [
   },
 ];
 
-export default function App() {
+export default function ClientesPage({ mudarTela }) {
   // --- ESTADOS (useState) ---
   // O estado 'busca' guarda o que o usuário digita
   const [busca, setBusca] = useState('');
@@ -160,8 +160,8 @@ export default function App() {
         <Feather name="user-plus" size={24} color="#005C97" />
       </TouchableOpacity>
 
-      {/* MENU INFERIOR (Bottom Navigation) */}
-      <Menu />
+      {/* MENU INFERIOR */}
+      <Menu mudarTela={mudarTela} telaAtiva="Clientes" />
 
     </SafeAreaView>
   );
