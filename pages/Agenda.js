@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -9,13 +9,16 @@ import {
   SafeAreaView,
   Linking,
   Alert,
-  Modal
+  Modal,
 } from 'react-native';
 
 // Importando os componentes que você já tem no seu projeto
 import { Header } from '../components/header/index';
 import { Menu } from '../components/menu/index';
-import { Feather, FontAwesome5 } from '@expo/vector-icons';
+import { Feather } from '@expo/vector-icons';
+import useStorage from '../hooks/useStore';
+import { useIsFocused } from '@react-navigation/native';
+
 
 // --- DADOS MOCADOS INICIAIS ---
 const visitasIniciais = [
@@ -39,16 +42,29 @@ const visitasIniciais = [
 
 export default function AgendaPage({ mudarTela }) {
   // --- ESTADOS ---
-  const [visitas, setVisitas] = useState(visitasIniciais);
   const [modalVisivel, setModalVisivel] = useState(false);
   
   // Estados para o formulário de Nova Visita
   const [novoCliente, setNovoCliente] = useState('');
   const [novoEndereco, setNovoEndereco] = useState('');
   const [novoServico, setNovoServico] = useState('');
+  
+  // A Storage para salvar os itens
+  const [visitas, setVisitas] = useState([]);
+  const focused = useIsFocused();
+  const { saveItem, getItem, removeItem } = useStorage();
+
+  useEffect(()=>{
+    async function carregarAgenda(){
+      const agendamentos = await getItem("@agenda")
+      setVisitas(agendamentos);
+    }
+    carregarAgenda();
+  }, [focused])
+
 
   // --- REQUISITO 1: Criação de visitas manuais avulsas ---
-  const adicionarVisita = () => {
+  const adicionarVisita = async () => {
     if (!novoCliente || !novoEndereco) {
       Alert.alert("Atenção", "Preencha pelo menos o nome e endereço!");
       return;
@@ -62,6 +78,8 @@ export default function AgendaPage({ mudarTela }) {
       hora: 'A combinar',
       status: 'pendente'
     };
+
+    await saveItem("@agenda", novaVisita);
 
     // Adiciona a nova visita no topo da lista
     setVisitas([novaVisita, ...visitas]);
@@ -94,13 +112,10 @@ export default function AgendaPage({ mudarTela }) {
     setVisitas(visitasAtualizadas);
   };
 
-  // --- REQUISITO 4: Geração de Boletim Mensal (Simulação) ---
-  const gerarBoletimPDF = (nomeCliente) => {
-    // Para a apresentação, um Alert resolve. No mundo real, aqui entraria a lib "expo-print"
-    Alert.alert(
-      "Boletim PDF Gerado 📄", 
-      `O relatório de manutenção de ${nomeCliente} foi salvo e enviado com sucesso!`
-    );
+  // --- REQUISITO 4: Geração de Boletim Mensal ---
+  const gerarBoletimPDF = async (item) => {
+    const novosAgendamentos = await removeItem("@agenda", item);
+    setVisitas(novosAgendamentos);
   };
 
   // --- RENDERIZAÇÃO DE CADA VISITA NA LISTA ---
@@ -142,7 +157,7 @@ export default function AgendaPage({ mudarTela }) {
               <Text style={styles.btnWhiteText}>Finalizar</Text>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity style={styles.btnPDF} onPress={() => gerarBoletimPDF(item.nome)}>
+            <TouchableOpacity style={styles.btnPDF} onPress={() => gerarBoletimPDF(item)}>
               <Feather name="file-text" size={14} color="#FFF" />
               <Text style={styles.btnWhiteText}>Gerar Boletim</Text>
             </TouchableOpacity>

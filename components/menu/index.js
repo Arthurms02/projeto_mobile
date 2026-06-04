@@ -27,14 +27,17 @@ export function Menu( {telaAtiva} ) {
                   <Text style={[styles.navText, telaAtiva === 'Clientes' && styles.navTextActive]}>Clientes</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem}>
-                  <FontAwesome5 name="money-bill-wave" size={20} color="#666" />
-                  <Text style={styles.navText}>Financeiro</Text>
+                <TouchableOpacity style={[styles.navItem, telaAtiva === 'Financeiro' && styles.navItemActive]} 
+                color={telaAtiva === 'Financeiro' ? "#005C97" : "#666"} onPress={() => navigation.navigate('Financeiro')}>
+                  <FontAwesome5 name="money-bill-wave" size={24} color={telaAtiva === 'Financeiro' ? "#005C97" : "#666"} />
+                  <Text style={[styles.navText, telaAtiva === 'Financeiro' && styles.navTextActive]}>Financeiro</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={styles.navItem}>
-                  <Feather name="settings" size={24} color="#666" />
-                  <Text style={styles.navText}>Ajustes</Text>
+                <TouchableOpacity style={[styles.navItem, telaAtiva === 'Estoque' && styles.navItemActive]}
+                 color={telaAtiva === 'Estoque' ? "#005C97" : "#666"} 
+                 onPress={() => navigation.navigate('Estoque')}>
+                  <Feather name="package" size={24} color={telaAtiva === 'Estoque' ? "#005C97" : "#666"} />
+                  <Text style={[styles.navText, telaAtiva === 'Estoque' && styles.navTextActive]}>Estoque</Text>
                 </TouchableOpacity>
         </View>
     );
